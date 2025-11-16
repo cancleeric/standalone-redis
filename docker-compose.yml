@@ -10,13 +10,15 @@ services:
     image: redis:7-alpine
     container_name: squid-redis-standalone
     restart: unless-stopped
+    env_file:
+      - /Users/yinghaowang/Work/mycode/squid/.env
 
     ports:
       - "${REDIS_PORT:-6379}:6379"
 
     command: >
       redis-server
-      --requirepass ${REDIS_PASSWORD:-redis_password}
+      --requirepass ${REDIS_PASSWORD}
       --maxmemory ${REDIS_MAX_MEMORY:-256mb}
       --maxmemory-policy allkeys-lru
       --appendonly yes
